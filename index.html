@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title> 🌸 Mission spéciale pour Stephie 🌸</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: "Trebuchet MS", sans-serif;
+    background: linear-gradient(135deg,#ffd6eb,#ffe9f4,#fff4f9);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    max-width:700px;
+    width:100%;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+h1{
+    color:#ff4fa3;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#ff69b4;
+    margin-top:25px;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+ul{
+    list-style:none;
+    margin-top:10px;
+    margin-bottom:20px;
+}
+
+li{
+    margin:10px 0;
+    color:#666;
+}
+
+.buttons{
+    margin-top:35px;
+}
+
+button{
+    border:none;
+    border-radius:15px;
+    padding:15px 25px;
+    margin:10px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.accept{
+    background:#ff69b4;
+    color:white;
+}
+
+.accept:hover{
+    transform:scale(1.05);
+}
+
+.accept2{
+    background:#ff9ecf;
+    color:white;
+}
+
+.accept2:hover{
+    transform:scale(1.05);
+}
+
+#noBtn{
+    background:#cccccc;
+    color:#333;
+    position:fixed;
+}
+
+.footer{
+    margin-top:30px;
+    color:#999;
+    font-size:14px;
+}
+
+.heart{
+    animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1> 🌸 Bienvenue Stephie 🌸 </h1>
+
+<p>
+Ceci est une invitation spécialement conçue pour une certaine personne adorable pour faire des missions. 
+</p>
+
+<p>
+J'aimerais venir te voir chez toi afin que nous puissions passer un joli moment ensemble.
+Parler, rire, profiter de notre présence mutuelle et simplement passer une belle journée.
+</p>
+
+
+<h2> Petit mot secret </h2>
+
+<p>
+Parmi toutes les choses que je pourrais faire mardi,
+celle qui me rend le plus heureux est simplement de passer du temps avec toi. 🎀
+</p>
+
+<p>
+Alors j'aimerais beaucoup te voir. 
+</p>
+
+<div class="buttons">
+    <button class="accept" onclick="acceptInvitation()">
+        J'accepte 🎀 
+    </button>
+
+    <button id="noBtn">
+         Je refuse 🐱
+    </button>
+</div>
+
+<div class="footer">
+    Créé spécialement pour Stephie 💖
+</div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+let attempts = 0;
+
+function moveButton(){
+
+    attempts++;
+
+    const maxX = window.innerWidth - 150;
+    const maxY = window.innerHeight - 80;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    if(attempts === 10){
+        alert(
+            "? Erreur système.\n\nL'option 'Non' n'est pas compatible avec Stephie.exe.\nVeuillez choisir une autre réponse."
+        );
+    }
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+function acceptInvitation(){
+
+document.body.innerHTML = `
+<div style="
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#ffd6eb,#ffe9f4,#fff4f9);
+font-family:Trebuchet MS,sans-serif;
+text-align:center;
+padding:30px;
+">
+
+<div style="
+background:white;
+padding:40px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+max-width:700px;
+">
+
+<h1 style="color:#ff4fa3;"> 🎉Réponse enregistrée🎉</h1>
+
+<h2 style="margin-top:20px;color:#ff69b4;">
+Félicitations Stephie !!!
+</h2>
+
+<p style="margin-top:20px;font-size:18px;color:#555;">
+Tu viens de débloquer :
+</p>
+
+<p style="line-height:2;color:#666;font-size:18px;">
+✨ Une visite mardi 21 juillet<br>
+✨ Du temps ensemble<br>
+✨ Des activités à choisir à deux<br>
+✨ Un cours de vélo optionnel 🚲 <br>
+✨ De nouveaux souvenirs à créer 😊
+</p>
+
+<h2 style="margin-top:25px;color:#ff69b4;">
+J'ai hâte de te voir ❤️
+</h2>
+
+</div>
+</div>
+`;
+}
+
+moveButton();
+
+</script>
+
+</body>
+</html>
